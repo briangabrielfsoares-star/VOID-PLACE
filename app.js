@@ -1,0 +1,35 @@
+const adminEmail='briangabrielfsoares@gmail.com';
+const categories=[['🎧','Eletrônicos'],['📱','Smartphones'],['🏠','Casa Inteligente'],['⌚','Acessórios'],['💨','Beleza'],['👟','Esportes'],['🎒','Moda'],['●●','Mais Categorias']];
+const products=[
+{id:1,n:'Apple AirPods Pro 3 Branco com cancelamento de ruído',cat:'Eletrônicos',tag:'Importado Oferta',p:1799,old:2199,d:18,emoji:'🎧',sold:987,store:'Apple / Mercado Livre'},
+{id:2,n:'AirPods 4 com Cancelamento Ativo de Ruído',cat:'Eletrônicos',tag:'Importado Oferta',p:1499,old:1666,d:10,emoji:'🎧',sold:843,store:'Mercado Livre'},
+{id:3,n:'Smartwatch HUAWEI Band 10',cat:'Acessórios',tag:'Importado Promoção',p:349,old:499,d:30,emoji:'⌚',sold:620,store:'Shopee'},
+{id:4,n:'Headphone QCY H3 LITE ANC Bluetooth',cat:'Eletrônicos',tag:'Importado Oferta',p:250.17,old:329.90,d:24,emoji:'🎧',sold:590,store:'Shopee'},
+{id:5,n:'Kit 3 câmeras de segurança 360° Wi-Fi',cat:'Casa Inteligente',tag:'Promoção',p:155.88,old:299.90,d:48,emoji:'📷',sold:430,store:'Shopee'},
+{id:6,n:'Samsung Galaxy Watch 4 Bluetooth',cat:'Acessórios',tag:'Importado',p:799.90,old:999.90,d:20,emoji:'⌚',sold:377,store:'Shopee / Mercado Livre'},
+{id:7,n:'Amazfit GTS 2 Smartwatch GPS AMOLED',cat:'Acessórios',tag:'Importado Novidade',p:699.90,old:899.90,d:22,emoji:'⌚',sold:319,store:'Shopee'},
+{id:8,n:'Apple Watch Series 7 GPS',cat:'Acessórios',tag:'Importado Novidade',p:1999,old:2499,d:20,emoji:'⌚',sold:286,store:'Shopee / Mercado Livre'},
+{id:9,n:'Ring Light LED 20cm com tripé e suporte celular',cat:'Eletrônicos',tag:'Promoção Oferta',p:22.99,old:99.90,d:77,emoji:'💡',sold:1420,store:'Shopee'},
+{id:10,n:'Luz RGB portátil para vídeo e câmera de celular',cat:'Eletrônicos',tag:'Promoção',p:18.89,old:55.90,d:66,emoji:'💡',sold:1210,store:'Shopee'},
+{id:11,n:'Mochila Executiva Impermeável USB Notebook',cat:'Moda',tag:'Oferta',p:89.90,old:129.90,d:31,emoji:'🎒',sold:802,store:'Mercado Livre'},
+{id:12,n:'Tênis casual branco masculino/feminino',cat:'Esportes',tag:'Oferta Novidade',p:129.90,old:189.90,d:32,emoji:'👟',sold:760,store:'Shopee'},
+{id:13,n:'Secador de cabelo dobrável bivolt viagem',cat:'Beleza',tag:'Promoção',p:79.90,old:119.90,d:33,emoji:'💨',sold:492,store:'Mercado Livre'},
+{id:14,n:'Suporte celular tripé mesa ajustável 360°',cat:'Eletrônicos',tag:'Promoção',p:11.88,old:79.90,d:85,emoji:'📱',sold:1700,store:'Shopee'},
+{id:15,n:'iPhone 15 Pro Max capa silicone câmera aberta',cat:'Smartphones',tag:'Novidade',p:20.25,old:24.99,d:19,emoji:'📱',sold:980,store:'Shopee'},
+];
+let cart=JSON.parse(localStorage.cart||'[]'), orders=JSON.parse(localStorage.orders||'[]'), currentTag='';
+function money(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function renderCats(){document.getElementById('categories').innerHTML=categories.map(c=>`<div class='catCard' onclick="filterCat('${c[1]}')"><div>${c[0]}</div><b>${c[1]}</b></div>`).join('');document.getElementById('sideCats').innerHTML=categories.map(c=>`<a onclick="filterCat('${c[1]}')">${c[0]} ${c[1]}</a>`).join('')}
+function renderProducts(){const q=document.getElementById('searchInput').value.toLowerCase();let list=products.filter(p=>(!q||p.n.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)||p.store.toLowerCase().includes(q))&&(!currentTag||p.tag.includes(currentTag)||p.cat==currentTag));document.getElementById('products').innerHTML=list.map(p=>`<article class='product'><span class='discount'>-${p.d}%</span><button class='wish' onclick='toast("Adicionado aos favoritos")'>♡</button><div class='photo'>${p.emoji}</div><h3>${p.n}</h3><p class='rating'>★★★★★ 4.${Math.floor(Math.random()*4+6)} • ${p.sold} vendidos</p><p class='store'>${p.store}</p><div class='price'>${money(p.p)} <span class='old'>${money(p.old)}</span></div><button onclick='addCart(${p.id})'>Adicionar ao carrinho</button></article>`).join('')||'<p>Nenhum produto encontrado.</p>'}
+function addCart(id){const p=products.find(x=>x.id===id);const item=cart.find(x=>x.id===id);item?item.q++:cart.push({...p,q:1});save();toast('Produto adicionado ao carrinho')}
+function save(){localStorage.cart=JSON.stringify(cart);document.getElementById('cartCount').textContent=cart.reduce((s,i)=>s+i.q,0)}
+function openCart(){document.getElementById('cartItems').innerHTML=cart.map(i=>`<div class='cartLine'><span>${i.emoji} ${i.n}<br><small>${i.q} x ${money(i.p)}</small></span><b>${money(i.p*i.q)}</b><button onclick='removeItem(${i.id});openCart()'>Remover</button></div>`).join('')||'<p>Seu carrinho está vazio.</p>';document.getElementById('cartTotal').textContent='Total: '+money(cart.reduce((s,i)=>s+i.p*i.q,0));openModal('cartModal')}
+function removeItem(id){cart=cart.filter(i=>i.id!==id);save()}
+function checkout(){if(!cart.length)return toast('Carrinho vazio');closeModal('cartModal');openModal('checkoutModal')}
+function finishOrder(){const total=cart.reduce((s,i)=>s+i.p*i.q,0);const pay=document.getElementById('pay').value;const order={id:Date.now(),items:cart,total,pay,status:pay==='Pix'?'Aguardando Pix':'Aguardando Mercado Pago',date:new Date().toLocaleString('pt-BR')};orders.push(order);localStorage.orders=JSON.stringify(orders);cart=[];save();document.getElementById('paymentResult').innerHTML=pay==='Pix'?`<h3>Pix gerado</h3><p>Use esta chave Pix demo: <b>pix@shopeasy.com.br</b></p><p>Valor: <b>${money(total)}</b></p>`:`<h3>Mercado Pago</h3><p>Pedido criado. Para pagamento real, conecte o Access Token em uma API segura da Vercel.</p><button onclick="toast('Redirecionamento demo do Mercado Pago')">Abrir Mercado Pago</button>`;toast('Pedido criado com sucesso')}
+function showOrders(){const text=orders.map(o=>`Pedido #${o.id} - ${money(o.total)} - ${o.status}`).join('\n')||'Nenhum pedido ainda';alert(text)}
+function login(){const e=document.getElementById('email').value;if(e===adminEmail){closeModal('loginModal');openModal('adminModal');toast('Bem-vindo admin')}else toast('Login demo realizado')}
+function demoAdmin(){document.getElementById('email').value=adminEmail;login()}
+function openModal(id){document.getElementById(id).style.display='flex'}function closeModal(id){document.getElementById(id).style.display='none'}function toast(t){const el=document.getElementById('toast');el.textContent=t;el.style.display='block';setTimeout(()=>el.style.display='none',2500)}function filterCat(c){currentTag=c==='Mais Categorias'?'':c;renderProducts();document.getElementById('sideCats').style.display='none'}function filterTag(t){currentTag=t;renderProducts()}function goHome(){currentTag='';document.getElementById('searchInput').value='';renderProducts()}function sortBest(){products.sort((a,b)=>b.sold-a.sold);renderProducts()}function toggleCategories(){const s=document.getElementById('sideCats');s.style.display=s.style.display==='block'?'none':'block'}
+let sec=31532;setInterval(()=>{sec--;let h=String(Math.floor(sec/3600)).padStart(2,'0'),m=String(Math.floor(sec%3600/60)).padStart(2,'0'),s=String(sec%60).padStart(2,'0');document.getElementById('timer').textContent=`${h}:${m}:${s}`},1000);
+renderCats();renderProducts();save();

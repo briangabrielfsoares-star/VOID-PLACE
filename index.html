@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopEasy - Marketplace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="topbar">
+    <span>🚚 FRETE GRÁTIS para todo o Brasil em pedidos acima de R$99</span>
+    <span>🛡️ COMPRA 100% SEGURA</span>
+    <span>↩️ REEMBOLSO GRÁTIS em até 4 dias</span>
+    <span>🌎 PRODUTOS IMPORTADOS com qualidade garantida</span>
+  </div>
+  <header class="header">
+    <div class="brand" onclick="goHome()"><div class="bag">⌄</div><b>Shop<span>Easy</span></b></div>
+    <div class="search"><input id="searchInput" placeholder="Buscar produtos, marcas e mais..." oninput="renderProducts()"><button onclick="renderProducts()">🔍</button></div>
+    <button class="headBtn" onclick="openModal('loginModal')">👤 <small>Entrar</small><b>Minha conta⌄</b></button>
+    <button class="headBtn" onclick="showOrders()">🧾 <small>Pedidos</small><b>Acompanhe</b></button>
+    <button class="cartBtn" onclick="openCart()">🛒 <b>Carrinho</b><em id="cartCount">0</em></button>
+  </header>
+  <nav class="nav"><button class="catBtn" onclick="toggleCategories()">☰ CATEGORIAS</button><a onclick="goHome()">Início</a><a onclick="filterTag('Oferta')">Ofertas</a><a onclick="sortBest()">Mais Vendidos</a><a onclick="filterTag('Novidade')">Novidades</a><a onclick="filterTag('Importado')">Importados</a><a onclick="filterTag('Promoção')">Promoções</a></nav>
+  <aside id="sideCats" class="sideCats"></aside>
+  <main class="page">
+    <section class="hero">
+      <div class="heroText"><div class="pill">✈️ PRODUTOS IMPORTADOS</div><h1>QUALIDADE<br><span>INTERNACIONAL</span></h1><p>Produtos selecionados com os mais altos padrões de qualidade para você!</p><div class="mini"><span>✈️ Produtos importados</span><span>🏅 Qualidade garantida</span><span>🚚 Entrega segura</span><span>🛡️ Compra protegida</span></div><button onclick="filterTag('Importado')">VER COLEÇÃO</button></div>
+      <div class="heroArt"><div class="globe"></div><div class="plane">✈</div><div class="prod p1">🎧</div><div class="prod p2">⌚</div><div class="prod p3">📷</div></div>
+      <div class="heroCards"><div>🏅<b>IMPORTADOS DE VERDADE</b><p>Produtos 100% originais e importados</p></div><div>🛡️<b>QUALIDADE GARANTIDA</b><p>Garantia de fábrica e procedência</p></div><div>🔒<b>COMPRA SEGURA</b><p>Seus dados e pagamento sempre protegidos</p></div></div>
+    </section>
+    <section class="benefits"><div>🚚<b>FRETE GRÁTIS</b><p>Para todo o Brasil acima de R$99</p></div><div>⚡<b>ENTREGA RÁPIDA</b><p>O seu pedido com prioridade</p></div><div>💳<b>PAGAMENTO SEGURO</b><p>Pix, Cartão, Boleto e muito mais</p></div><div>↩️<b>REEMBOLSO GRÁTIS</b><p>Até 4 dias após o recebimento</p></div><div>🎧<b>SUPORTE 24/7</b><p>Atendimento dedicado a você</p></div></section>
+    <div class="sectionTitle"><h2>Categorias em destaque</h2><a onclick="toggleCategories()">Ver todas ›</a></div><section id="categories" class="categories"></section>
+    <div class="sectionTitle"><h2>Ofertas do dia <small>Termina em: <b id="timer">08:45:32</b></small></h2><a onclick="renderProducts()">Ver todas ›</a></div><section id="products" class="products"></section>
+  </main>
+  <div id="toast"></div>
+  <div class="modal" id="loginModal"><div class="box"><button class="x" onclick="closeModal('loginModal')">×</button><h2>Minha conta</h2><p class="muted">Admin configurado: <b>briangabrielfsoares@gmail.com</b></p><input id="email" placeholder="E-mail"><input id="pass" type="password" placeholder="Senha"><button class="primary" onclick="login()">Entrar</button><button onclick="demoAdmin()">Entrar como admin demo</button></div></div>
+  <div class="modal" id="cartModal"><div class="box wide"><button class="x" onclick="closeModal('cartModal')">×</button><h2>Meu carrinho</h2><div id="cartItems"></div><h3 id="cartTotal"></h3><button class="primary" onclick="checkout()">Finalizar compra</button></div></div>
+  <div class="modal" id="checkoutModal"><div class="box wide"><button class="x" onclick="closeModal('checkoutModal')">×</button><h2>Checkout</h2><input id="name" placeholder="Nome completo"><input id="address" placeholder="Endereço de entrega"><select id="pay"><option>Pix</option><option>Mercado Pago - Cartão</option><option>Boleto Mercado Pago</option></select><button class="primary" onclick="finishOrder()">Pagar pedido</button><div id="paymentResult"></div></div></div>
+  <div class="modal" id="adminModal"><div class="box wide"><button class="x" onclick="closeModal('adminModal')">×</button><h2>Painel Admin</h2><div class="adminGrid"><div><b>Vendas hoje</b><strong id="adminSales">R$0,00</strong></div><div><b>Pedidos</b><strong id="adminOrders">0</strong></div><div><b>Produtos</b><strong>24</strong></div></div><button onclick="showOrders()">Ver pedidos</button></div></div>
+  <script src="app.js"></script>
+</body>
+</html>
